@@ -1,14 +1,16 @@
-# PGN Extractor
+# Chess PGN Extractor — Chrome Extension
 
-A Chrome extension that extracts PGN (Portable Game Notation) from online chess courses and lets you download them or import them directly into your Lichess studies.
+Extract PGN from online chess courses. Download raw PGN files or import directly into Lichess studies. Supports all variations, multiple chapters, and custom board orientation.
+
+If you prefer to train your opening lines on platforms like [Disco Chess](https://www.discochess.com/), [ChessTempo](https://chesstempo.com/) or [Chessbase](https://www.chessbase.com/), you can use this tool to download the PGN of the chess courses you've purchased on certain platforms and study them wherever you want.
 
 ## Features
 
-- **Scan courses** — Detects chapters on a course page and lists them with checkboxes
-- **Extract variations** — Visits each selected chapter, extracts all variations, and merges them into a single PGN move tree per chapter
-- **Download PGN** — Save all extracted chapters as a `.pgn` file
-- **Import to Lichess** — Import chapters directly into an existing Lichess study
+- **Extract chess course PGN** — Scans course pages, detects chapters, and extracts all variations into a merged PGN move tree
+- **Download raw PGN files** — Save extracted chapters as a standard `.pgn` file, compatible with any chess software
+- **Import to Lichess studies** — Import chapters directly into an existing Lichess study with one click
 - **Board orientation** — Choose white or black orientation for all exported chapters
+- **Selective extraction** — Pick which chapters to extract using checkboxes
 - **Rate-limit friendly** — Chapters are fetched in random order with random delays to avoid triggering rate limits
 
 ## Installation

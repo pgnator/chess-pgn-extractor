@@ -1,0 +1,15 @@
+{
+  "name": "pgn-extractor-chrome-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension to extract PGN from online chess courses and import into Lichess studies",
+  "private": true,
+  "scripts": {
+    "test": "vitest run"
+  },
+  "keywords": [],
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "vitest": "^4.0.18"
+  }
+}

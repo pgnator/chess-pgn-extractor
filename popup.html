@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        width: 320px;
+        min-height: 200px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 14px;
+        color: #b0b0b0;
+        background: #000000;
+      }
+      .header {
+        padding: 20px 24px 16px;
+        background: #2a2a2a;
+        border-bottom: 1px solid #3b3b3b;
+      }
+      .header h1 {
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: -0.3px;
+        color: #ffffff;
+      }
+      .header p {
+        font-size: 12px;
+        color: #8f8f8f;
+        margin-top: 4px;
+      }
+      .content {
+        padding: 24px;
+      }
+      button {
+        width: 100%;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: opacity 0.15s, transform 0.1s;
+      }
+      button:hover {
+        opacity: 0.9;
+      }
+      button:active {
+        transform: scale(0.98);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+      #sign-in-btn {
+        background: #ffffff;
+        color: #000000;
+      }
+      #sign-out-btn {
+        width: auto;
+        background: #3b3b3b;
+        color: #b0b0b0;
+        margin-left: auto;
+        padding: 6px 12px;
+        font-size: 12px;
+        flex-shrink: 0;
+      }
+      #sign-out-btn:hover {
+        background: #4c4c4c;
+        opacity: 1;
+      }
+      #sign-in-view,
+      #user-info,
+      #course-panel {
+        display: none;
+      }
+      .sign-in-msg {
+        text-align: center;
+        color: #8f8f8f;
+        margin-bottom: 20px;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .user-card {
+        background: #2a2a2a;
+        border: 1px solid #3b3b3b;
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #5e5e5e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 16px;
+        color: #fff;
+        flex-shrink: 0;
+      }
+      .user-details {
+        min-width: 0;
+      }
+      .username {
+        font-weight: 600;
+        font-size: 15px;
+        color: #ffffff;
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .user-label {
+        font-size: 12px;
+        color: #727272;
+        margin-top: 2px;
+      }
+      #scan-btn {
+        background: #3b3b3b;
+        color: #ffffff;
+        margin-top: 16px;
+      }
+      #scan-btn:hover {
+        background: #4c4c4c;
+      }
+      #error {
+        display: none;
+        margin-top: 12px;
+        padding: 10px 12px;
+        background: #3f0e0e;
+        border: 1px solid #641616;
+        border-radius: 8px;
+        color: #e27878;
+        font-size: 12px;
+      }
+      /* Course panel */
+      .course-header {
+        font-weight: 600;
+        font-size: 14px;
+        color: #ffffff;
+        padding: 12px 0 8px;
+      }
+      .course-select-all {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 0 8px;
+        font-size: 12px;
+        color: #8f8f8f;
+        cursor: pointer;
+        user-select: none;
+      }
+      .course-select-all:hover {
+        color: #ffffff;
+      }
+      .course-chapters {
+        max-height: 240px;
+        overflow-y: auto;
+        margin: 0 -24px;
+        padding: 0;
+      }
+      .course-chapters::-webkit-scrollbar {
+        width: 6px;
+      }
+      .course-chapters::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .course-chapters::-webkit-scrollbar-thumb {
+        background: #4c4c4c;
+        border-radius: 3px;
+      }
+      .course-chapter {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 24px;
+        cursor: pointer;
+        transition: background 0.1s;
+        user-select: none;
+      }
+      .course-chapter:hover {
+        background: #1a1a1a;
+      }
+      .course-chapter input[type="checkbox"] {
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border: 2px solid #5e5e5e;
+        border-radius: 4px;
+        background: transparent;
+        cursor: pointer;
+        flex-shrink: 0;
+        position: relative;
+      }
+      .course-chapter input[type="checkbox"]:checked {
+        background: #ffffff;
+        border-color: #ffffff;
+      }
+      .course-chapter input[type="checkbox"]:checked::after {
+        content: "";
+        position: absolute;
+        left: 4px;
+        top: 1px;
+        width: 5px;
+        height: 9px;
+        border: solid #000000;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+      .course-chapter-title {
+        color: #b0b0b0;
+        font-size: 13px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .course-chapter input[type="checkbox"]:checked ~ .course-chapter-title {
+        color: #ffffff;
+      }
+      #extract-btn {
+        background: #ffffff;
+        color: #000000;
+        margin-top: 12px;
+      }
+      #download-btn {
+        background: #3b3b3b;
+        color: #ffffff;
+        margin-top: 8px;
+      }
+      #download-btn:hover {
+        background: #4c4c4c;
+      }
+      .orientation-picker {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+        font-size: 13px;
+        color: #8f8f8f;
+      }
+      .orientation-picker select {
+        padding: 4px 8px;
+        border: 1px solid #3b3b3b;
+        border-radius: 6px;
+        background: #1a1a1a;
+        color: #ffffff;
+        font-size: 13px;
+        appearance: none;
+      }
+      #import-btn {
+        background: #3b3b3b;
+        color: #ffffff;
+        margin-top: 8px;
+      }
+      #import-btn:hover {
+        background: #4c4c4c;
+      }
+      #study-picker {
+        display: none;
+        margin-top: 12px;
+      }
+      #study-select {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid #3b3b3b;
+        border-radius: 8px;
+        background: #1a1a1a;
+        color: #ffffff;
+        font-size: 13px;
+        margin-bottom: 8px;
+        appearance: none;
+      }
+      #study-confirm-btn {
+        background: #ffffff;
+        color: #000000;
+      }
+      #import-status {
+        display: none;
+        margin-top: 8px;
+        font-size: 12px;
+        color: #8f8f8f;
+      }
+      #import-status a {
+        color: #7fa8d1;
+      }
+      #course-progress {
+        display: none;
+        text-align: center;
+        color: #8f8f8f;
+        font-size: 13px;
+        margin-top: 12px;
+      }
+      #course-loading {
+        display: none;
+        text-align: center;
+        color: #8f8f8f;
+        font-size: 13px;
+        padding: 12px 0;
+      }
+      .spinner {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid #3b3b3b;
+        border-top-color: #8f8f8f;
+        border-radius: 50%;
+        animation: spin 0.6s linear infinite;
+        vertical-align: middle;
+        margin-right: 6px;
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      .no-course-msg {
+        color: #8f8f8f;
+        font-size: 13px;
+        text-align: center;
+        padding: 8px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>PGN Extractor</h1>
+      <p>Save games to Lichess studies</p>
+    </div>
+    <div class="content">
+      <div id="sign-in-view">
+        <p class="sign-in-msg">Connect your Lichess account to start saving studies.</p>
+        <button id="sign-in-btn">Sign in with Lichess</button>
+      </div>
+      <div id="user-info">
+        <div class="user-card">
+          <div class="avatar" id="avatar-letter"></div>
+          <div class="user-details">
+            <span class="username" id="username"></span>
+            <div class="user-label">Lichess account</div>
+          </div>
+          <button id="sign-out-btn">Sign out</button>
+        </div>
+      </div>
+      <div id="course-loading"><span class="spinner"></span>Loading course...</div>
+      <div id="course-panel">
+        <div class="course-header" id="course-name"></div>
+        <a class="course-select-all" id="select-all-btn">Deselect all</a>
+        <div class="course-chapters" id="course-chapters"></div>
+        <div class="orientation-picker">
+          <label for="orientation-select">Board orientation</label>
+          <select id="orientation-select">
+            <option value="white">White</option>
+            <option value="black">Black</option>
+          </select>
+        </div>
+        <button id="extract-btn">Scan</button>
+        <button id="download-btn" style="display:none">Download PGN</button>
+        <button id="import-btn" style="display:none">Import to Lichess</button>
+        <div id="study-picker">
+          <select id="study-select"></select>
+          <button id="study-confirm-btn">Import</button>
+        </div>
+        <div id="import-status"></div>
+        <div id="course-progress"></div>
+      </div>
+      <div id="error"></div>
+      <button id="scan-btn">Scan course</button>
+    </div>
+    <script src="pgn.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
